@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ff8fb8">
+  <title>Labo des jeux</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/lab.js"></script>
+</head>
+<body>
+  <main class="app lab">
+    <header class="flyer-head">
+      <p class="flyer-kicker">Page de test, visible seulement en local</p>
+      <h1>Labo des jeux</h1>
+      <p><a class="lab-back" href="./">← Retour au calendrier</a></p>
+    </header>
+    <p id="lab-msg" class="lab-msg" role="status">Chargement…</p>
+    <div id="lab" hidden>
+      <section class="lab-section">
+        <h2>Les jeux</h2>
+        <p class="lab-help">Chaque jeu avec des données de test. Rien n'est enregistré.</p>
+        <div id="lab-games" class="lab-cards"></div>
+      </section>
+      <section class="lab-section">
+        <h2>Les effets</h2>
+        <div id="lab-effects" class="lab-chips"></div>
+      </section>
+      <section class="lab-section">
+        <h2>Les 24 cases</h2>
+        <p class="lab-help">Chaque case comme elle la verra : jeu, effet, photo et bon. Elle n'est pas marquée comme ouverte.</p>
+        <div id="lab-days" class="lab-days"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="stage" class="stage" aria-label="Test">
+    <div id="stage-body" class="stage-body"></div>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+    <button id="stage-close" class="close" type="button" aria-label="Fermer">✕</button>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Calendrier",
+  "short_name": "Calendrier",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffe4ee",
+  "theme_color": "#ff8fb8",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ff8fb8">
+  <meta name="referrer" content="no-referrer">
+  <title>Calendrier</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/pacifico.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <h1>Carte de fidélité</h1>
+      <label for="code">Ton code secret</label>
+      <input id="code" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+      <label class="login-show"><input id="show-code" type="checkbox"> Afficher le code</label>
+      <button class="btn" type="submit">Entrer</button>
+      <p id="login-msg" class="login-msg" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="app" class="app" hidden>
+    <header class="flyer-head">
+      <p id="kicker" class="flyer-kicker">Du 1<sup>er</sup> au 24 décembre</p>
+      <h1 id="title">Calendrier d'amour</h1>
+      <p id="countdown" class="countdown" aria-live="off"></p>
+    </header>
+    <div id="install" class="install" hidden>
+      <p>Ajoute-moi à ton écran d'accueil (Partager → Sur l'écran d'accueil) pour ne pas perdre tes bons !</p>
+      <button class="btn btn-small" type="button">C'est noté</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p class="small-print">Bons non remboursables, non échangeables, valables uniquement pour toi. Paiement en bisous accepté.</p>
+  </main>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button id="open-carnet" class="btn" type="button">Mes bons <span id="carnet-count" class="pill">0</span></button>
+  </nav>
+
+  <dialog id="stage" class="stage" aria-label="Case du jour">
+    <div id="stage-body" class="stage-body"></div>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+    <button id="stage-close" class="close" type="button" aria-label="Fermer">✕</button>
+  </dialog>
+
+  <dialog id="carnet" class="carnet" aria-labelledby="carnet-title">
+    <div class="carnet-inner">
+      <h2 id="carnet-title">Mes bons d'amour</h2>
+      <div id="carnet-list"></div>
+    </div>
+    <button id="carnet-close" class="close" type="button" aria-label="Fermer">✕</button>
+  </dialog>
+
+
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>Cette page a besoin de JavaScript.</noscript>
+</body>
+</html>

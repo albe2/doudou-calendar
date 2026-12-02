@@ -1,0 +1,5 @@
+# Contenu privé : bons, photos, code secret. Ne doit jamais être publié en clair.
+/content/
+/doudou-assets/
+.DS_Store
+node_modules/
