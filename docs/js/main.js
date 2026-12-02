@@ -6,7 +6,7 @@ import { initFlybys } from './doudous.js';
 import { initPeek } from './peek.js';
 import { initStage, openDay } from './reveal.js';
 import { isOpened } from './store.js';
-import { setTexts } from './texts.js';
+import { setTexts, t } from './texts.js';
 import { unlockWithCode, unlockWithSavedKey } from './vault.js';
 
 const WRONG = ['Faux ! Qui êtes-vous ?', 'Non. Réfléchis un peu.', 'Raté. J\'appelle la sécurité.', 'Toujours pas.'];
@@ -47,6 +47,20 @@ function showInstallHint() {
   });
 }
 
+// Une seule fois par téléphone, juste après le code.
+function showWelcome() {
+  const text = t('bienvenue');
+  let seen = false;
+  try { seen = localStorage.getItem('doudou:welcome') === '1'; } catch { /* stockage bloqué */ }
+  if (!text || seen) return;
+  $('welcome-text').textContent = text;
+  $('welcome').showModal();
+  $('welcome').addEventListener('close', () => {
+    try { localStorage.setItem('doudou:welcome', '1'); } catch { /* stockage bloqué */ }
+  }, { once: true });
+  $('welcome-close').addEventListener('click', () => $('welcome').close(), { once: true });
+}
+
 async function start(cfg) {
   config = cfg;
   setTexts(config);
@@ -60,6 +74,7 @@ async function start(cfg) {
   initGrid((day) => openDay(day, config, { onOpened: refresh }));
   initCarnet(config, refresh);
   showInstallHint();
+  showWelcome();
   refresh();
   initPeek(config);
   initFlybys();

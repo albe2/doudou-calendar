@@ -23,6 +23,8 @@ const DEFAULTS = {
   flemme: 'J\'ai la flemme, donne',
   victoire: 'Bravo, tu as gagné !',
   'victoire noël': 'Joyeux Noël !',
+  // Vide : pas de message d'accueil.
+  bienvenue: '',
 };
 
 const LISTS = {
